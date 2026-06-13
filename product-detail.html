@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Product Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">ShopEase</a>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search products...">
+
+                <button>
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="products.html">Products</a>
+                </li>
+
+                <li>
+                    <a href="cart.html">
+                        Cart
+                        <span id="cart-count">0</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- PRODUCT DETAIL -->
+
+    <main class="product-detail-page">
+
+        <div class="product-detail-container">
+
+            <!-- Product Image -->
+
+            <div class="product-image-section">
+
+                <img
+                    id="productImage"
+                    src=""
+                    alt="Product Image">
+
+            </div>
+
+            <!-- Product Info -->
+
+            <div class="product-info-section">
+
+                <h1 id="productName">
+                    Product Name
+                </h1>
+
+                <div class="rating">
+                    ⭐ <span id="productRating">4.5</span>
+                </div>
+
+                <h2 id="productPrice">
+                    ₹0
+                </h2>
+
+                <p id="productDescription">
+                    Product Description
+                </p>
+
+                <div class="stock">
+                    <i class="fas fa-check-circle"></i>
+                    In Stock
+                </div>
+
+                <div class="quantity-box">
+
+                    <label>
+                        Quantity:
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        value="1"
+                        min="1">
+
+                </div>
+
+                <button
+                    id="addToCartBtn"
+                    class="add-cart-btn">
+
+                    Add To Cart
+
+                </button>
+
+                <a
+                    href="products.html"
+                    class="continue-btn">
+
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- RELATED PRODUCTS -->
+
+    <section class="related-products">
+
+        <h2>
+            You May Also Like
+        </h2>
+
+        <div
+            id="relatedProducts"
+            class="products-grid">
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-box">
+
+                <h3>ShopEase</h3>
+
+                <p>
+                    Your trusted online shopping destination.
+                </p>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="cart.html">
+                            Cart
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h3>Contact</h3>
+
+                <p>
+                    support@shopease.com
+                </p>
+
+                <p>
+                    +91 9876543210
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                © 2026 ShopEase.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const productId =
+            Number(params.get("id"));
+
+        const product =
+            products.find(
+                item => item.id === productId
+            );
+
+        if(product){
+
+            document.getElementById(
+                "productImage"
+            ).src = product.imageUrl;
+
+            document.getElementById(
+                "productName"
+            ).textContent = product.name;
+
+            document.getElementById(
+                "productPrice"
+            ).textContent =
+                "₹" + product.price;
+
+            document.getElementById(
+                "productDescription"
+            ).textContent =
+                product.description;
+
+            document.getElementById(
+                "productRating"
+            ).textContent =
+                product.rating;
+
+        }
+
+        document.getElementById(
+            "addToCartBtn"
+        ).addEventListener(
+            "click",
+            () => {
+
+                const quantity =
+                    Number(
+                        document.getElementById(
+                            "quantity"
+                        ).value
+                    );
+
+                addToCart(
+                    product.id,
+                    quantity
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

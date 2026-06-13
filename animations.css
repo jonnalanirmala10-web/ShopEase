@@ -1,0 +1,305 @@
+/* ==================================
+   PAGE FADE IN
+================================== */
+
+body{
+    animation: fadeInPage 0.8s ease-in-out;
+}
+
+@keyframes fadeInPage{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ==================================
+   PRODUCT CARD LIFT
+================================== */
+
+.product-card{
+    transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.product-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,0.15);
+
+}
+
+/* ==================================
+   CATEGORY CARD HOVER
+================================== */
+
+.category-card{
+    transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.category-card:hover{
+
+    transform:scale(1.03);
+
+    box-shadow:
+    0 12px 25px rgba(0,0,0,.15);
+
+}
+
+/* ==================================
+   BUTTON HOVER EFFECT
+================================== */
+
+.btn,
+.card-btn,
+.checkout-btn,
+.continue-btn,
+.add-cart-btn{
+
+    transition:
+    transform .3s ease,
+    opacity .3s ease;
+}
+
+.btn:hover,
+.card-btn:hover,
+.checkout-btn:hover,
+.continue-btn:hover,
+.add-cart-btn:hover{
+
+    transform:translateY(-3px);
+
+    opacity:.9;
+}
+
+/* ==================================
+   ADD TO CART PULSE
+================================== */
+
+.pulse{
+
+    animation:
+    pulseEffect .6s ease-in-out;
+
+}
+
+@keyframes pulseEffect{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.12);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* ==================================
+   CART BADGE BOUNCE
+================================== */
+
+.cart-bounce{
+
+    animation:
+    bounceBadge .6s ease;
+
+}
+
+@keyframes bounceBadge{
+
+    0%{
+        transform:scale(1);
+    }
+
+    25%{
+        transform:scale(1.4);
+    }
+
+    50%{
+        transform:scale(.9);
+    }
+
+    75%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* ==================================
+   ERROR SHAKE ANIMATION
+================================== */
+
+.shake{
+
+    animation:
+    shakeField .4s ease;
+
+}
+
+@keyframes shakeField{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    20%{
+        transform:translateX(-8px);
+    }
+
+    40%{
+        transform:translateX(8px);
+    }
+
+    60%{
+        transform:translateX(-8px);
+    }
+
+    80%{
+        transform:translateX(8px);
+    }
+
+    100%{
+        transform:translateX(0);
+    }
+
+}
+
+/* ==================================
+   HAMBURGER MENU SLIDE
+================================== */
+
+.mobile-menu{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    transition:
+    max-height .4s ease;
+
+}
+
+.mobile-menu.active{
+
+    max-height:500px;
+
+}
+
+/* ==================================
+   PRODUCT IMAGE ZOOM
+================================== */
+
+.product-card img,
+.category-card img{
+
+    transition:
+    transform .4s ease;
+
+}
+
+.product-card:hover img,
+.category-card:hover img{
+
+    transform:scale(1.05);
+
+}
+
+/* ==================================
+   SUCCESS ICON POP
+================================== */
+
+.success-icon{
+
+    animation:
+    successPop 1s ease;
+
+}
+
+@keyframes successPop{
+
+    0%{
+        transform:scale(0);
+        opacity:0;
+    }
+
+    60%{
+        transform:scale(1.2);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* ==================================
+   OFFER BANNER FLOAT
+================================== */
+
+.offer-banner{
+
+    animation:
+    floatBanner 4s ease-in-out infinite;
+
+}
+
+@keyframes floatBanner{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* ==================================
+   LOADING EFFECT
+================================== */
+
+.loading{
+
+    animation:
+    spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}

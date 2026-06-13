@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Shopping Cart</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">ShopEase</a>
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="products.html">
+                        Products
+                    </a>
+                </li>
+
+                <li>
+                    <a href="cart.html">
+                        Cart
+                        <span id="cart-count">
+                            0
+                        </span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- CART SECTION -->
+
+    <main class="cart-page">
+
+        <h1 class="page-title">
+            Shopping Cart
+        </h1>
+
+        <div id="cartContainer">
+
+            <!-- Cart Items Render Here -->
+
+        </div>
+
+        <!-- EMPTY CART -->
+
+        <div
+            id="emptyCart"
+            class="empty-cart"
+            style="display:none;">
+
+            <i class="fas fa-shopping-cart"></i>
+
+            <h2>
+                Your Cart Is Empty
+            </h2>
+
+            <a
+                href="products.html"
+                class="continue-btn">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+        <!-- BILL SUMMARY -->
+
+        <div
+            id="cartSummary"
+            class="cart-summary">
+
+            <h2>
+                Order Summary
+            </h2>
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span id="subtotal">
+                    ₹0
+                </span>
+
+            </div>
+
+            <div class="summary-row">
+
+                <span>
+                    Tax (10%)
+                </span>
+
+                <span id="tax">
+                    ₹0
+                </span>
+
+            </div>
+
+            <div class="summary-row total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="total">
+                    ₹0
+                </span>
+
+            </div>
+
+            <a
+                href="checkout.html"
+                class="checkout-btn">
+
+                Proceed To Checkout
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-box">
+
+                <h3>ShopEase</h3>
+
+                <p>
+                    Shop smart. Save more.
+                </p>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">
+                            Products
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h3>Contact</h3>
+
+                <p>
+                    support@shopease.com
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="js/cart.js"></script>
+
+    <script>
+
+        let cart =
+            JSON.parse(
+                localStorage.getItem("cart")
+            ) || [];
+
+        const cartContainer =
+            document.getElementById(
+                "cartContainer"
+            );
+
+        function renderCart() {
+
+            cartContainer.innerHTML = "";
+
+            if (cart.length === 0) {
+
+                document.getElementById(
+                    "emptyCart"
+                ).style.display = "block";
+
+                document.getElementById(
+                    "cartSummary"
+                ).style.display = "none";
+
+                return;
+            }
+
+            document.getElementById(
+                "emptyCart"
+            ).style.display = "none";
+
+            cart.forEach(item => {
+
+                cartContainer.innerHTML += `
+
+                <div class="cart-item">
+
+                    <img
+                        src="${item.imageUrl}"
+                        alt="${item.name}">
+
+                    <div class="cart-info">
+
+                        <h3>
+                            ${item.name}
+                        </h3>
+
+                        <p>
+                            ₹${item.price}
+                        </p>
+
+                    </div>
+
+                    <div class="quantity-controls">
+
+                        <button
+                        onclick="changeQty(${item.id},-1)">
+                        -
+                        </button>
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                        onclick="changeQty(${item.id},1)">
+                        +
+                        </button>
+
+                    </div>
+
+                    <button
+                    class="remove-btn"
+                    onclick="removeItem(${item.id})">
+
+                    Remove
+
+                    </button>
+
+                </div>
+
+                `;
+            });
+
+            updateSummary();
+        }
+
+        function changeQty(id, change) {
+
+            cart = cart.map(item => {
+
+                if (item.id === id) {
+
+                    item.quantity += change;
+
+                    if (item.quantity < 1) {
+                        item.quantity = 1;
+                    }
+
+                }
+
+                return item;
+            });
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            renderCart();
+        }
+
+        function removeItem(id) {
+
+            cart =
+                cart.filter(
+                    item => item.id !== id
+                );
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            renderCart();
+        }
+
+        function updateSummary() {
+
+            let subtotal = 0;
+
+            cart.forEach(item => {
+
+                subtotal +=
+                    item.price *
+                    item.quantity;
+
+            });
+
+            let tax =
+                subtotal * 0.10;
+
+            let total =
+                subtotal + tax;
+
+            document.getElementById(
+                "subtotal"
+            ).textContent =
+                "₹" + subtotal.toFixed(2);
+
+            document.getElementById(
+                "tax"
+            ).textContent =
+                "₹" + tax.toFixed(2);
+
+            document.getElementById(
+                "total"
+            ).textContent =
+                "₹" + total.toFixed(2);
+        }
+
+        renderCart();
+
+    </script>
+
+</body>
+
+</html>
